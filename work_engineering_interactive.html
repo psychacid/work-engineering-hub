@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Engineering | HxM Work Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #86BC25;
+            --dark-green: #00A758;
+            --deloitte-black: #000000;
+            --deloitte-gray: #53565A;
+            --light-gray: #F2F2F2;
+            --white: #FFFFFF;
+            --accent-teal: #00B9D1;
+            --accent-purple: #A100FF;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--deloitte-black);
+            background-color: var(--white);
+        }
+
+        /* Navigation */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--deloitte-black);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--primary-green);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--deloitte-black) 0%, var(--deloitte-gray) 100%);
+            color: var(--white);
+            padding: 120px 2rem 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .hero h1 span {
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: var(--primary-green);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--deloitte-black);
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--deloitte-gray);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-divider {
+            width: 100px;
+            height: 4px;
+            background: var(--primary-green);
+            margin: 2rem auto;
+        }
+
+        /* Framework Section */
+        .framework-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .framework-card {
+            background: var(--white);
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .framework-card:hover {
+            border-color: var(--primary-green);
+            box-shadow: 0 8px 24px rgba(134, 188, 37, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .framework-card h3 {
+            color: var(--primary-green);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .framework-card .icon {
+            font-size: 2rem;
+        }
+
+        .framework-card p {
+            color: var(--deloitte-gray);
+            margin-bottom: 1rem;
+        }
+
+        .framework-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .framework-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--light-gray);
+            color: var(--deloitte-gray);
+        }
+
+        .framework-card li:before {
+            content: "→ ";
+            color: var(--primary-green);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--light-gray);
+            gap: 0;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: var(--light-gray);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            color: var(--deloitte-gray);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+
+        .tab:hover {
+            background: var(--dark-green);
+            color: var(--white);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Service Line Cards */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-gray) 100%);
+            border-left: 4px solid var(--primary-green);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .service-card h4 {
+            color: var(--deloitte-black);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card .duration {
+            color: var(--primary-green);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card .description {
+            color: var(--deloitte-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card .deliverables {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+        }
+
+        .service-card .deliverables h5 {
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .service-card .deliverables ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .service-card .deliverables li {
+            padding: 0.3rem 0;
+            color: var(--deloitte-gray);
+            font-size: 0.9rem;
+        }
+
+        .service-card .deliverables li:before {
+            content: "✓ ";
+            color: var(--primary-green);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Canvas Template */
+        .canvas-container {
+            background: var(--white);
+            border: 3px solid var(--primary-green);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .canvas-header {
+            text-align: center;
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .canvas-section {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 2px dashed var(--deloitte-gray);
+        }
+
+        .canvas-section h4 {
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        .canvas-section textarea,
+        .canvas-section input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--deloitte-gray);
+            border-radius: 4px;
+            font-family: inherit;
+            margin-top: 0.5rem;
+        }
+
+        .canvas-section textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .canvas-full {
+            grid-column: 1 / -1;
+        }
+
+        /* Methodology Steps */
+        .methodology-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 3rem 0;
+            position: relative;
+            flex-wrap: wrap;
+        }
+
+        .methodology-steps::before {
+            content: "";
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: var(--primary-green);
+            z-index: 0;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            min-width: 200px;
+            margin-bottom: 2rem;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+            box-shadow: 0 4px 12px rgba(134, 188, 37, 0.3);
+        }
+
+        .step h4 {
+            color: var(--deloitte-black);
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: var(--deloitte-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Patterns Library */
+        .pattern-card {
+            background: var(--white);
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .pattern-card:hover {
+            border-color: var(--accent-teal);
+            box-shadow: 0 4px 12px rgba(0, 185, 209, 0.2);
+        }
+
+        .pattern-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .pattern-header h4 {
+            color: var(--deloitte-black);
+            font-size: 1.2rem;
+        }
+
+        .pattern-type {
+            background: var(--accent-teal);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .pattern-details {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px dashed var(--light-gray);
+        }
+
+        .pattern-details.expanded {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 500px; }
+        }
+
+        .pattern-row {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .pattern-label {
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+
+        .pattern-value {
+            color: var(--deloitte-gray);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--primary-green);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(134, 188, 37, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--deloitte-black);
+        }
+
+        .btn-secondary:hover {
+            background: var(--deloitte-gray);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        /* Accordion */
+        .accordion {
+            margin: 2rem 0;
+        }
+
+        .accordion-item {
+            background: var(--white);
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 1.5rem;
+            background: var(--light-gray);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+
+        .accordion-header h4 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .accordion-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 1000px;
+            transition: max-height 0.5s ease-in;
+        }
+
+        .accordion-body {
+            padding: 1.5rem;
+        }
+
+        /* Metrics Table */
+        .metrics-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .metrics-table thead {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+
+        .metrics-table th,
+        .metrics-table td {
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .metrics-table tbody tr {
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .metrics-table tbody tr:hover {
+            background: var(--light-gray);
+        }
+
+        .metric-value {
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--deloitte-black);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-green);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .framework-grid,
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .canvas-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .methodology-steps::before {
+                display: none;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+        }
+
+        /* Download Button */
+        .download-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 1rem;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(134, 188, 37, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-size: 1.5rem;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(134, 188, 37, 0.6);
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            border-left: 4px solid var(--dark-green);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .info-box h4 {
+            color: var(--dark-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box p {
+            color: var(--deloitte-gray);
+        }
+
+        /* Task Allocation Visual */
+        .task-allocation {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .allocation-card {
+            background: var(--white);
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .allocation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .allocation-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .allocation-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--deloitte-black);
+        }
+
+        .allocation-card p {
+            font-size: 0.9rem;
+            color: var(--deloitte-gray);
+        }
+
+        @media (max-width: 768px) {
+            .task-allocation {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="#" class="logo">Work Engineering</a>
+            <ul class="nav-links">
+                <li><a href="#framework">Framework</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#methodology">Methodology</a></li>
+                <li><a href="#patterns">Patterns</a></li>
+                <li><a href="#canvas">Canvas</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-tagline">Humans x Machines</div>
+        <h1>Work <span>Engineering</span></h1>
+        <p>The foundational discipline of designing how humans and machines collaborate to create value in the AI era</p>
+        <div style="margin-top: 2rem;">
+            <a href="#framework" class="btn">Explore Framework</a>
+            <a href="#canvas" class="btn btn-secondary" style="margin-left: 1rem;">Use Canvas</a>
+        </div>
+    </section>
+
+    <!-- Positioning Statement -->
+    <div class="container">
+        <div class="info-box">
+            <h4>The Core Challenge</h4>
+            <p><strong>AI value realization isn't a technology problem—it's a work design problem.</strong> Organizations that successfully capture AI value don't just deploy tools; they systematically engineer work to optimize the unique strengths of both humans and machines. Work Engineering moves beyond traditional process optimization to fundamentally reimagine tasks, workflows, and collaboration patterns.</p>
+        </div>
+    </div>
+
+    <!-- Framework Section -->
+    <section id="framework" class="container">
+        <div class="section-header">
+            <h2>Work Engineering Framework</h2>
+            <div class="section-divider"></div>
+            <p>Three core dimensions that transform how work gets done in the AI era</p>
+        </div>
+
+        <div class="framework-grid">
+            <div class="framework-card">
+                <h3><span class="icon">🎯</span> Task Decomposition & Allocation</h3>
+                <p><strong>What work should be human, automated, or augmented?</strong></p>
+                <ul>
+                    <li>Decompose jobs into discrete tasks</li>
+                    <li>Analyze automation & augmentation potential</li>
+                    <li>Assess human necessity</li>
+                    <li>Map to four categories: Fully Automated, Human-Led/AI-Augmented, AI-Led/Human-Supervised, Exclusively Human</li>
+                </ul>
+            </div>
+
+            <div class="framework-card">
+                <h3><span class="icon">🔄</span> Workflow Redesign</h3>
+                <p><strong>How should work flow between humans and machines?</strong></p>
+                <ul>
+                    <li>Map current state workflows</li>
+                    <li>Identify friction points & bottlenecks</li>
+                    <li>Design future state with optimized handoffs</li>
+                    <li>Create feedback loops for continuous learning</li>
+                </ul>
+            </div>
+
+            <div class="framework-card">
+                <h3><span class="icon">🤝</span> Collaboration Model Design</h3>
+                <p><strong>How do humans and machines interact to create value?</strong></p>
+                <ul>
+                    <li>Define interaction modalities (conversational, copilot, agent-based, embedded)</li>
+                    <li>Design decision-making frameworks</li>
+                    <li>Establish trust mechanisms</li>
+                    <li>Build override protocols</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Task Allocation Visual -->
+        <h3 style="text-align: center; margin-top: 4rem; margin-bottom: 2rem;">Task Allocation Categories</h3>
+        <div class="task-allocation">
+            <div class="allocation-card" style="border-color: #FF6B6B;">
+                <div class="allocation-icon">⚙️</div>
+                <h4>Fully Automated</h4>
+                <p>Machine performs independently</p>
+            </div>
+            <div class="allocation-card" style="border-color: #4ECDC4;">
+                <div class="allocation-icon">🤝</div>
+                <h4>Human-Led, AI-Augmented</h4>
+                <p>Human decides/acts, AI assists</p>
+            </div>
+            <div class="allocation-card" style="border-color: #95E1D3;">
+                <div class="allocation-icon">🤖</div>
+                <h4>AI-Led, Human-Supervised</h4>
+                <p>AI decides/acts, human oversees</p>
+            </div>
+            <div class="allocation-card" style="border-color: #F38181;">
+                <div class="allocation-icon">👤</div>
+                <h4>Exclusively Human</h4>
+                <p>Human performs with minimal AI</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="container" style="background: var(--light-gray); padding: 4rem 2rem; margin: 4rem 0;">
+        <div class="section-header">
+            <h2>Work Engineering Service Line</h2>
+            <div class="section-divider"></div>
+            <p>Structured approach from assessment to scaled implementation</p>
+        </div>
+
+        <!-- Tabs for Service Phases -->
+        <div class="tabs">
+            <button class="tab active" onclick="openTab(event, 'assessment')">Assessment</button>
+            <button class="tab" onclick="openTab(event, 'decision')">Decision Support</button>
+            <button class="tab" onclick="openTab(event, 'activate')">Operationalize/Activate</button>
+        </div>
+
+        <!-- Assessment Tab -->
+        <div id="assessment" class="tab-content active">
+            <div class="service-grid">
+                <div class="service-card">
+                    <h4>Work Engineering Discovery</h4>
+                    <div class="duration">⏱ 4-6 weeks | 👥 2-3 FTEs</div>
+                    <div class="description">
+                        Deep dive into task and process design to identify automation vs. augmentation opportunities across high-impact job families.
+                    </div>
+                    <div class="deliverables">
+                        <h5>Key Deliverables</h5>
+                        <ul>
+                            <li>Current state work inventory</li>
+                            <li>AI opportunity heat map by task/process</li>
+                            <li>Human necessity assessment</li>
+                            <li>Prioritized opportunity backlog</li>
+                            <li>Business case inputs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decision Support Tab -->
+        <div id="decision" class="tab-content">
+            <div class="service-grid">
+                <div class="service-card">
+                    <h4>Work Engineering Strategy & Roadmap</h4>
+                    <div class="duration">⏱ 4-8 weeks | 👥 2-4 FTEs</div>
+                    <div class="description">
+                        Scenario planning and ROI modeling for different transformation pathways, with sequenced implementation roadmap.
+                    </div>
+                    <div class="deliverables">
+                        <h5>Key Deliverables</h5>
+                        <ul>
+                            <li>2-3 transformation scenarios with trade-offs</li>
+                            <li>Recommended scenario with rationale</li>
+                            <li>12-24 month transformation roadmap</li>
+                            <li>Success metrics framework</li>
+                            <li>ROI model and investment case</li>
+                            <li>Risk mitigation strategy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activate Tab -->
+        <div id="activate" class="tab-content">
+            <div class="service-grid">
+                <div class="service-card">
+                    <h4>Work Redesign & Implementation</h4>
+                    <div class="duration">⏱ 3-6 months | 👥 3-6 FTEs</div>
+                    <div class="description">
+                        <strong>Wave 1: Design (6-8 weeks)</strong> - Detailed work redesign for prioritized processes and roles
+                    </div>
+                    <div class="deliverables">
+                        <h5>Key Activities</h5>
+                        <ul>
+                            <li>Task reallocation design</li>
+                            <li>Workflow redesign with collaboration patterns</li>
+                            <li>Updated role definitions</li>
+                            <li>Technology requirements specification</li>
+                            <li>Change impact planning</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h4>Pilot & Scale</h4>
+                    <div class="duration">⏱ 4-6 months | 👥 3-6 FTEs</div>
+                    <div class="description">
+                        <strong>Wave 2 & 3:</strong> Pilot implementation with rapid iteration, followed by enterprise-wide scaled deployment
+                    </div>
+                    <div class="deliverables">
+                        <h5>Key Deliverables</h5>
+                        <ul>
+                            <li>Pilot deployment & evaluation</li>
+                            <li>Training curriculum & materials</li>
+                            <li>Rollout strategy & execution</li>
+                            <li>Adoption measurement dashboards</li>
+                            <li>Continuous improvement playbook</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section id="methodology" class="container">
+        <div class="section-header">
+            <h2>Work Engineering Methodology</h2>
+            <div class="section-divider"></div>
+            <p>Core principles that guide successful work transformation</p>
+        </div>
+
+        <div class="methodology-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>Start with Outcomes</h4>
+                <p>Focus on business impact and value creation, not just task completion</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>Design for Learning</h4>
+                <p>Build feedback loops that enable continuous improvement of both humans and AI</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>Treat Work as Product</h4>
+                <p>Apply product thinking: user-centered, iterative, data-informed</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h4>Human Judgment First</h4>
+                <p>Preserve human agency and expertise where it matters most</p>
+            </div>
+            <div class="step">
+                <div class="step-number">5</div>
+                <h4>Co-Design with Workers</h4>
+                <p>Include people who do the work in the redesign process</p>
+            </div>
+        </div>
+
+        <!-- Principles Accordion -->
+        <div class="accordion">
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h4>🎯 Outcome-Driven by Design</h4>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Not process reengineering with AI bolted on. Fundamentally rethinks value creation in the AI era. Metrics focused on learning and adaptation, not just efficiency.</p>
+                        <table class="metrics-table" style="margin-top: 1rem;">
+                            <thead>
+                                <tr>
+                                    <th>Traditional Output Metric</th>
+                                    <th>AI-Era Outcome Metric</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Calls handled per hour</td>
+                                    <td class="metric-value">Customer issue resolution rate</td>
+                                </tr>
+                                <tr>
+                                    <td>Lines of code written</td>
+                                    <td class="metric-value">Feature delivery velocity & quality</td>
+                                </tr>
+                                <tr>
+                                    <td>Reports generated</td>
+                                    <td class="metric-value">Decision quality and speed</td>
+                                </tr>
+                                <tr>
+                                    <td>Emails responded to</td>
+                                    <td class="metric-value">Stakeholder alignment and clarity</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h4>🧠 Human-Centered Approach</h4>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Doesn't start with "what can AI do?" but "what work needs to be done?" Intentional about preserving human agency, expertise, and growth. Trust and adoption built into methodology, not afterthought.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h4>📊 Grounded in Evidence</h4>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p><strong>Tools that enable data-driven decisions:</strong></p>
+                        <ul>
+                            <li>Workforce Analyzer provides data-driven task-level insights</li>
+                            <li>Organization Digital Twin enables impact simulation before implementation</li>
+                            <li>Pilot approach validates before scaling</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h4>🔄 Continuous, Not One-Time</h4>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Designed for ongoing evolution as AI capabilities advance. Feedback loops and measurement enable continuous optimization. Avoids "set it and forget it" trap.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patterns Library -->
+    <section id="patterns" class="container" style="background: var(--light-gray); padding: 4rem 2rem; margin: 4rem 0;">
+        <div class="section-header">
+            <h2>Work Pattern Reference Library</h2>
+            <div class="section-divider"></div>
+            <p>Proven patterns for common human-machine collaboration scenarios</p>
+        </div>
+
+        <div class="pattern-card">
+            <div class="pattern-header" onclick="togglePattern(this)">
+                <h4>AI-Powered Triage</h4>
+                <span class="pattern-type">Routing & Classification</span>
+            </div>
+            <div class="pattern-details">
+                <div class="pattern-row">
+                    <div class="pattern-label">Use Case:</div>
+                    <div class="pattern-value">Routing cases/requests to appropriate handler</div>
+                </div>
+                <div class="pattern-row">
+                    <div class="pattern-label">Task Allocation:</div>
+                    <div class="pattern-value">AI classifies and routes, human validates edge cases</div>
+                </div>
+                <div class="pattern-row">
+                    <div class="pattern-label">Workflow:</div>
+                    <div class="pattern-value">Incoming → AI analyze → Route → Human review exceptions</div>
+                </div>
+                <div class="pattern-row">
+                    <div class="pattern-label">Success Metrics:</div>
+                    <div class="pattern-value">Routing accuracy, time to first response, exception rate</div>
+                </div>
+                <div class="pattern-row">
+                    <div class="pattern-label">Best For:</div>
+                    <div class="pattern-value">Customer service, IT helpdesk, claims processing</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pattern-card">
+            <div class="pattern-header" onclick="togglePattern(this)">
+                <h4>Augmented Analysis</h4>
+                <span class="pattern-type" style="background: var(--accent-purple);">Insight Generation</span>
+            </div>
+            <div class="pattern-details">
+                <div class="pattern-row">
+                    <div class="pattern-label">Use Case:</div>
+                    <div class="pattern-value">Data analysis and insight generation</div>
+                </div>
+                <div class="pattern-row">
+                    <div class="pattern-label">Task Allocation:</div>
+                    <div class="pattern-value">AI processes data and surfaces patterns, human interprets and decides</div>
+                </div>
+                <div class="pattern-row">
+                    <div class="pattern-label">Workflow:</div>
+                    <div class="pattern-value">Human defines question → AI analyzes → AI presents findings → Human interprets → Human acts</div>
+                </div>
+                <div class="pattern-row">
+                    <div class="pattern-label">Success Metrics:</div>
+                    <div class="pattern-value">Time to insight, decision quality, human cognitive load</div>
+                </div>
+                <div class="pattern-row">
+                    <div class="pattern-label">Best For:</div>
+                    <div class="pattern-value">Business intelligence, financial analysis, market research</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pattern-card">
+            <div class="pattern-header" onclick="togglePattern(this)">
+                <h4>Creative Co-Pilot</h4>
+                <span class="pattern-type" style="background: var(--dark-green);">Content Creation</span>
+            </div>
+            <div class="pattern-details">
+                <div class="pattern-row">
+                    <div class="pattern-label">Use Case:</div>
+                    <div class="pattern-value">Content creation, design, problem-solving</div>
+                </div>
+                <div class="pattern-row">
+                    <div class="pattern-label">Task Allocation:</div>
+                    <div class="pattern-value">AI generates options, human refines and selects</div>
+                </div>
+                <div class="pattern-row">
+                    <div class="pattern-label">Workflow:</div>
+                    <div class="pattern-value">Human provides brief → AI generates drafts → Human selects/edits → AI refines → Human finalizes</div>
+                </div>
+                <div class="pattern-row">
+                    <div class="pattern-label">Success Metrics:</div>
+                    <div class="pattern-value">Iteration cycles, time to final output, quality scores</div>
+                </div>
+                <div class="pattern-row">
+                    <div class="pattern-label">Best For:</div>
+                    <div class="pattern-value">Marketing content, product design, software development</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pattern-card">
+            <div class="pattern-header" onclick="togglePattern(this)">
+                <h4>Intelligent Automation with Human Override</h4>
+                <span class="pattern-type" style="background: #FF6B6B;">Process Automation</span>
+            </div>
+            <div class="pattern-details">
+                <div class="pattern-row">
+                    <div class="pattern-label">Use Case:</div>
+                    <div class="pattern-value">Routine transactions with exception handling</div>
+                </div>
+                <div class="pattern-row">
+                    <div class="pattern-label">Task Allocation:</div>
+                    <div class="pattern-value">AI handles routine cases autonomously, escalates complex cases to humans</div>
+                </div>
+                <div class="pattern-row">
+                    <div class="pattern-label">Workflow:</div>
+                    <div class="pattern-value">AI processes → Confidence check → If high confidence: complete → If low: escalate to human</div>
+                </div>
+                <div class="pattern-row">
+                    <div class="pattern-label">Success Metrics:</div>
+                    <div class="pattern-value">Straight-through processing rate, escalation rate, error rate</div>
+                </div>
+                <div class="pattern-row">
+                    <div class="pattern-label">Best For:</div>
+                    <div class="pattern-value">Invoice processing, expense approvals, data entry</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Engineering Canvas -->
+    <section id="canvas" class="container">
+        <div class="section-header">
+            <h2>Work Engineering Canvas</h2>
+            <div class="section-divider"></div>
+            <p>Interactive tool for work redesign sessions - fill in each section to map your transformation</p>
+        </div>
+
+        <div class="canvas-container">
+            <div class="canvas-header">
+                <h3>WORK ENGINEERING CANVAS</h3>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">Process/Role: <input type="text" placeholder="Enter process or role name" style="padding: 0.3rem; border: none; border-radius: 4px; width: 300px;"> | Date: <input type="date" style="padding: 0.3rem; border: none; border-radius: 4px;"></p>
+            </div>
+
+            <div class="canvas-grid">
+                <div class="canvas-section">
+                    <h4>📋 Current State</h4>
+                    <label><strong>Tasks:</strong></label>
+                    <textarea placeholder="List current tasks performed..."></textarea>
+                    <label><strong>Workflow:</strong></label>
+                    <textarea placeholder="Describe current workflow..."></textarea>
+                    <label><strong>Pain Points:</strong></label>
+                    <textarea placeholder="Identify friction points..."></textarea>
+                </div>
+
+                <div class="canvas-section">
+                    <h4>🚀 Future State</h4>
+                    <label><strong>Redesigned Tasks:</strong></label>
+                    <textarea placeholder="List future tasks..."></textarea>
+                    <label><strong>New Workflow:</strong></label>
+                    <textarea placeholder="Describe improved workflow..."></textarea>
+                    <label><strong>Task Allocation:</strong></label>
+                    <textarea placeholder="⚙ Automated:\n🤝 Human+AI:\n👤 Human-only:"></textarea>
+                </div>
+
+                <div class="canvas-section">
+                    <h4>🤝 Collaboration Model</h4>
+                    <label><strong>Interaction Mode:</strong></label>
+                    <div>
+                        <label><input type="checkbox"> Conversational</label><br>
+                        <label><input type="checkbox"> Copilot</label><br>
+                        <label><input type="checkbox"> Agent-based</label><br>
+                        <label><input type="checkbox"> Embedded</label>
+                    </div>
+                    <label style="margin-top: 1rem;"><strong>Decision Rights:</strong></label>
+                    <input type="text" placeholder="Human decides:">
+                    <input type="text" placeholder="AI decides:">
+                    <input type="text" placeholder="AI recommends:">
+                </div>
+
+                <div class="canvas-section">
+                    <h4>📊 Success Metrics</h4>
+                    <label><strong>Outcome Metrics:</strong></label>
+                    <textarea placeholder="What outcomes will we measure?"></textarea>
+                    <label><strong>Leading Indicators:</strong></label>
+                    <textarea placeholder="What signals early success?"></textarea>
+                    <label><strong>Targets:</strong></label>
+                    <input type="text" placeholder="Baseline:">
+                    <input type="text" placeholder="Target:">
+                    <input type="text" placeholder="Timeframe:">
+                </div>
+
+                <div class="canvas-section canvas-full">
+                    <h4>⚙️ Enablement Requirements</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <label><strong>Technology:</strong></label>
+                            <textarea placeholder="What tech is needed?"></textarea>
+                        </div>
+                        <div>
+                            <label><strong>Skills/Training:</strong></label>
+                            <textarea placeholder="What training is needed?"></textarea>
+                        </div>
+                        <div>
+                            <label><strong>Org/Process Changes:</strong></label>
+                            <textarea placeholder="What changes are needed?"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="canvas-section canvas-full">
+                    <h4>⚠️ Risks & Mitigations</h4>
+                    <textarea placeholder="Risk 1: [describe risk]\nMitigation: [describe mitigation]\n\nRisk 2: [describe risk]\nMitigation: [describe mitigation]" style="min-height: 120px;"></textarea>
+                </div>
+            </div>
+
+            <div class="btn-group" style="margin-top: 2rem;">
+                <button class="btn" onclick="alert('Canvas saved! (In production, this would save to your workspace)')">💾 Save Canvas</button>
+                <button class="btn btn-secondary" onclick="alert('Canvas exported! (In production, this would download as PDF)')">📥 Export as PDF</button>
+                <button class="btn btn-secondary" onclick="if(confirm('Clear all fields?')) { document.querySelectorAll('.canvas-section textarea, .canvas-section input[type=text]').forEach(el => el.value = ''); document.querySelectorAll('.canvas-section input[type=checkbox]').forEach(el => el.checked = false); }">🔄 Reset Canvas</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="container" style="background: var(--light-gray); padding: 4rem 2rem; margin: 4rem 0;">
+        <div class="section-header">
+            <h2>Resources & Tools</h2>
+            <div class="section-divider"></div>
+            <p>Accelerators, templates, and guides to enable successful work engineering</p>
+        </div>
+
+        <div class="framework-grid">
+            <div class="framework-card">
+                <h3><span class="icon">📚</span> Task Library & Taxonomy</h3>
+                <p>Pre-built library of common tasks across functions with automation potential scores</p>
+                <ul>
+                    <li>Customer service tasks</li>
+                    <li>Finance & accounting operations</li>
+                    <li>HR operations</li>
+                    <li>IT operations</li>
+                    <li>Sales & marketing</li>
+                </ul>
+                <button class="btn" style="margin-top: 1rem;" onclick="alert('Task Library coming soon!')">Access Library</button>
+            </div>
+
+            <div class="framework-card">
+                <h3><span class="icon">🔧</span> Work Pattern Templates</h3>
+                <p>15+ documented patterns for common human-machine collaboration scenarios</p>
+                <ul>
+                    <li>AI-Powered Triage</li>
+                    <li>Augmented Analysis</li>
+                    <li>Creative Co-Pilot</li>
+                    <li>Intelligent Automation</li>
+                    <li>Predictive Support</li>
+                </ul>
+                <button class="btn" style="margin-top: 1rem;" onclick="alert('Pattern Templates coming soon!')">View Patterns</button>
+            </div>
+
+            <div class="framework-card">
+                <h3><span class="icon">📊</span> Measurement Frameworks</h3>
+                <p>Templates for tracking work transformation impact with outcome-focused metrics</p>
+                <ul>
+                    <li>Output vs. Outcome translator</li>
+                    <li>Productivity measurement</li>
+                    <li>Adoption tracking</li>
+                    <li>Learning rate metrics</li>
+                    <li>Trust & satisfaction scores</li>
+                </ul>
+                <button class="btn" style="margin-top: 1rem;" onclick="alert('Measurement Frameworks coming soon!')">Get Templates</button>
+            </div>
+
+            <div class="framework-card">
+                <h3><span class="icon">🎓</span> Practitioner Playbook</h3>
+                <p>Step-by-step guides for conducting work engineering activities</p>
+                <ul>
+                    <li>Facilitating work redesign workshops</li>
+                    <li>Interviewing workers effectively</li>
+                    <li>Identifying human necessity</li>
+                    <li>Prototyping new workflows</li>
+                    <li>Measuring impact</li>
+                </ul>
+                <button class="btn" style="margin-top: 1rem;" onclick="alert('Playbook coming soon!')">Download Guide</button>
+            </div>
+
+            <div class="framework-card">
+                <h3><span class="icon">🤖</span> AI Capability Mapping</h3>
+                <p>Guide to matching tasks with appropriate AI technologies</p>
+                <ul>
+                    <li>GenAI capabilities & use cases</li>
+                    <li>Machine learning applications</li>
+                    <li>RPA opportunities</li>
+                    <li>Computer vision tasks</li>
+                    <li>Natural language processing</li>
+                </ul>
+                <button class="btn" style="margin-top: 1rem;" onclick="alert('AI Mapping Guide coming soon!')">Explore Guide</button>
+            </div>
+
+            <div class="framework-card">
+                <h3><span class="icon">💼</span> Case Study Library</h3>
+                <p>Real client examples of successful work engineering implementations</p>
+                <ul>
+                    <li>Financial services transformations</li>
+                    <li>Healthcare workflow redesign</li>
+                    <li>Retail operations optimization</li>
+                    <li>Professional services augmentation</li>
+                    <li>Manufacturing automation</li>
+                </ul>
+                <button class="btn" style="margin-top: 1rem;" onclick="alert('Case Studies coming soon!')">View Cases</button>
+            </div>
+        </div>
+
+        <!-- Contact Box -->
+        <div class="info-box" style="margin-top: 4rem; background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%); border-left-color: var(--accent-teal);">
+            <h4>📧 Connect with the HxM Nerve Center</h4>
+            <p style="margin-bottom: 1rem;">Need support with a client engagement? Have questions about Work Engineering? The HxM Nerve Center is here to help with coordinated responses, materials, messaging, and implementation support.</p>
+            <a href="mailto:humansxmachines@deloitte.com" class="btn">Contact Nerve Center</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#framework">Framework</a>
+                <a href="#services">Services</a>
+                <a href="#methodology">Methodology</a>
+                <a href="#patterns">Patterns</a>
+                <a href="#canvas">Canvas</a>
+                <a href="#resources">Resources</a>
+            </div>
+            <p style="margin-top: 2rem;">© 2025 Deloitte Development LLC. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; color: var(--deloitte-gray);">Humans x Machines | Work Engineering</p>
+        </div>
+    </footer>
+
+    <!-- Download Button -->
+    <a href="#canvas" class="download-btn" title="Use Canvas">
+        📝
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Tab functionality
+        function openTab(evt, tabName) {
+            var i, tabContent, tabs;
+            
+            tabContent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabContent.length; i++) {
+                tabContent[i].classList.remove("active");
+            }
+            
+            tabs = document.getElementsByClassName("tab");
+            for (i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove("active");
+            }
+            
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Accordion functionality
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const wasActive = item.classList.contains('active');
+            
+            // Close all accordion items
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Pattern card toggle
+        function togglePattern(header) {
+            const details = header.nextElementSibling;
+            const wasExpanded = details.classList.contains('expanded');
+            
+            // Close all patterns
+            document.querySelectorAll('.pattern-details').forEach(detail => {
+                detail.classList.remove('expanded');
+            });
+            
+            // Open clicked pattern if it wasn't expanded
+            if (!wasExpanded) {
+                details.classList.add('expanded');
+            }
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe framework cards, service cards, etc.
+        document.querySelectorAll('.framework-card, .service-card, .step').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

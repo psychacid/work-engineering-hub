@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Output to Outcome Metrics Translation</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1.5cm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 4px solid #86BC25;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #000;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            color: #53565A;
+            font-size: 14px;
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            border-left: 4px solid #00A758;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .intro-box h2 {
+            color: #00A758;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .intro-box p {
+            color: #53565A;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table thead {
+            background: #86BC25;
+            color: white;
+        }
+
+        .comparison-table th {
+            padding: 15px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 13px;
+        }
+
+        .comparison-table tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        .old-metric {
+            color: #666;
+            font-style: italic;
+        }
+
+        .new-metric {
+            color: #00A758;
+            font-weight: bold;
+        }
+
+        .dimension-header {
+            background: #F2F2F2;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .worksheet {
+            margin-top: 40px;
+        }
+
+        .worksheet h2 {
+            color: #000;
+            border-bottom: 3px solid #86BC25;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .metric-builder {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .metric-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 15px;
+            margin-bottom: 15px;
+            align-items: start;
+        }
+
+        .metric-row label {
+            font-weight: bold;
+            color: #000;
+            padding-top: 8px;
+        }
+
+        .metric-row input,
+        .metric-row textarea,
+        .metric-row select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .metric-row textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .value-driver-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .value-driver-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            background: white;
+        }
+
+        .value-driver-card h3 {
+            color: #86BC25;
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .value-driver-card .icon {
+            font-size: 24px;
+        }
+
+        .value-driver-card .description {
+            color: #53565A;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .value-driver-card .example {
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 5px;
+            border-left: 3px solid #86BC25;
+        }
+
+        .value-driver-card .example-label {
+            font-weight: bold;
+            font-size: 11px;
+            color: #86BC25;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .value-driver-card .example-text {
+            font-size: 12px;
+            color: #000;
+        }
+
+        .tips-box {
+            background: #FFF9C4;
+            border-left: 4px solid #FBC02D;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+
+        .tips-box h3 {
+            color: #F57F17;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .tips-box ul {
+            margin-left: 20px;
+            color: #53565A;
+        }
+
+        .tips-box li {
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #86BC25;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            background: #00A758;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+
+            .print-button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">🖨️ Print Template</button>
+
+    <div class="container">
+        <div class="header">
+            <h1>Output to Outcome Metrics Translation</h1>
+            <p class="subtitle">Shift from measuring activity to measuring value in the AI era</p>
+        </div>
+
+        <div class="intro-box">
+            <h2>Why This Matters</h2>
+            <p><strong>Productivity is not about outputs. It's about outcomes that drive value.</strong></p>
+            <p>Traditional metrics measure what gets done (outputs). In the AI era, we need to measure the value created (outcomes). This template helps you translate your existing metrics into outcome-focused alternatives that better reflect business impact.</p>
+        </div>
+
+        <!-- Enterprise Value Drivers -->
+        <h2 style="margin-bottom: 20px;">Enterprise Value Drivers</h2>
+        <p style="color: #53565A; margin-bottom: 30px;">All outcome metrics should tie back to at least one of these four enterprise value drivers:</p>
+
+        <div class="value-driver-grid">
+            <div class="value-driver-card">
+                <h3><span class="icon">📈</span> Revenue Growth</h3>
+                <div class="description">Learning faster what customers want and turning that insight into everyday value</div>
+                <div class="example">
+                    <div class="example-label">Outcome Metric Example</div>
+                    <div class="example-text">Reduced stockouts by 65%, increasing revenue by 2.5%</div>
+                </div>
+            </div>
+
+            <div class="value-driver-card">
+                <h3><span class="icon">💰</span> Operating Margin</h3>
+                <div class="description">Sustaining everyday low prices through intelligent, self-learning cost advantage</div>
+                <div class="example">
+                    <div class="example-label">Outcome Metric Example</div>
+                    <div class="example-text">Reduced cost-to-serve by 30% while maintaining 85% CSAT</div>
+                </div>
+            </div>
+
+            <div class="value-driver-card">
+                <h3><span class="icon">⚡</span> Asset Efficiency</h3>
+                <div class="description">Making every resource work smarter over time</div>
+                <div class="example">
+                    <div class="example-label">Outcome Metric Example</div>
+                    <div class="example-text">Improved inventory turns from 4x to 6.5x, freeing $800M in working capital</div>
+                </div>
+            </div>
+
+            <div class="value-driver-card">
+                <h3><span class="icon">🎯</span> Expenditure Optimization</h3>
+                <div class="description">Freeing and reinvesting capacity where it matters most</div>
+                <div class="example">
+                    <div class="example-label">Outcome Metric Example</div>
+                    <div class="example-text">Achieved 25% improvement in ROI through AI-optimized CAPEX allocation</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <h2 style="margin-top: 50px; margin-bottom: 20px;">Output vs. Outcome: Example Translations</h2>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Function/Role</th>
+                    <th style="width: 35%;">Traditional Output Metric</th>
+                    <th style="width: 40%;">AI-Era Outcome Metric</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="dimension-header">
+                    <td colspan="3">CUSTOMER SERVICE</td>
+                </tr>
+                <tr>
+                    <td>Contact Center</td>
+                    <td class="old-metric">Calls handled per hour</td>
+                    <td class="new-metric">Customer issue resolution rate (first contact)</td>
+                </tr>
+                <tr>
+                    <td>Support Agent</td>
+                    <td class="old-metric">Average handle time</td>
+                    <td class="new-metric">Customer satisfaction & issue complexity handled</td>
+                </tr>
+
+                <tr class="dimension-header">
+                    <td colspan="3">SOFTWARE DEVELOPMENT</td>
+                </tr>
+                <tr>
+                    <td>Developer</td>
+                    <td class="old-metric">Lines of code written</td>
+                    <td class="new-metric">Feature delivery velocity & quality (defect rate)</td>
+                </tr>
+                <tr>
+                    <td>QA Engineer</td>
+                    <td class="old-metric">Test cases executed</td>
+                    <td class="new-metric">Critical bugs prevented from reaching production</td>
+                </tr>
+
+                <tr class="dimension-header">
+                    <td colspan="3">FINANCE & ACCOUNTING</td>
+                </tr>
+                <tr>
+                    <td>Accountant</td>
+                    <td class="old-metric">Invoices processed per day</td>
+                    <td class="new-metric">Days sales outstanding (DSO) improvement</td>
+                </tr>
+                <tr>
+                    <td>Financial Analyst</td>
+                    <td class="old-metric">Reports generated</td>
+                    <td class="new-metric">Decision quality & speed of financial insights</td>
+                </tr>
+
+                <tr class="dimension-header">
+                    <td colspan="3">SALES & MARKETING</td>
+                </tr>
+                <tr>
+                    <td>Sales Rep</td>
+                    <td class="old-metric">Calls made per day</td>
+                    <td class="new-metric">Pipeline conversion rate & deal size</td>
+                </tr>
+                <tr>
+                    <td>Marketing Manager</td>
+                    <td class="old-metric">Campaigns launched</td>
+                    <td class="new-metric">Customer acquisition cost & lifetime value</td>
+                </tr>
+
+                <tr class="dimension-header">
+                    <td colspan="3">HUMAN RESOURCES</td>
+                </tr>
+                <tr>
+                    <td>Recruiter</td>
+                    <td class="old-metric">Candidates screened</td>
+                    <td class="new-metric">Time-to-hire & quality-of-hire (retention)</td>
+                </tr>
+                <tr>
+                    <td>HR Business Partner</td>
+                    <td class="old-metric">Emails responded to</td>
+                    <td class="new-metric">Employee engagement improvement & turnover reduction</td>
+                </tr>
+
+                <tr class="dimension-header">
+                    <td colspan="3">OPERATIONS</td>
+                </tr>
+                <tr>
+                    <td>Supply Chain</td>
+                    <td class="old-metric">Orders fulfilled</td>
+                    <td class="new-metric">On-time delivery rate & inventory carrying cost</td>
+                </tr>
+                <tr>
+                    <td>Production Manager</td>
+                    <td class="old-metric">Units produced</td>
+                    <td class="new-metric">Overall equipment effectiveness (OEE) & defect rate</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Worksheet -->
+        <div class="worksheet">
+            <h2>Metric Translation Worksheet</h2>
+            <p style="color: #53565A; margin-bottom: 20px;">Use this template to translate your current output metrics into outcome-focused alternatives.</p>
+
+            <div class="metric-builder">
+                <h3 style="margin-bottom: 20px; color: #86BC25;">Metric #1</h3>
+
+                <div class="metric-row">
+                    <label>Role/Function:</label>
+                    <input type="text" placeholder="e.g., Customer Service Representative">
+                </div>
+
+                <div class="metric-row">
+                    <label>Current Output Metric:</label>
+                    <input type="text" placeholder="e.g., Calls handled per hour">
+                </div>
+
+                <div class="metric-row">
+                    <label>What value does this work create?</label>
+                    <textarea placeholder="Describe the actual business value or customer outcome this work enables..."></textarea>
+                </div>
+
+                <div class="metric-row">
+                    <label>Proposed Outcome Metric:</label>
+                    <input type="text" placeholder="e.g., Customer issue resolution rate">
+                </div>
+
+                <div class="metric-row">
+                    <label>Value Driver:</label>
+                    <select>
+                        <option value="">Select primary value driver...</option>
+                        <option value="revenue">Revenue Growth</option>
+                        <option value="margin">Operating Margin</option>
+                        <option value="asset">Asset Efficiency</option>
+                        <option value="expenditure">Expenditure Optimization</option>
+                    </select>
+                </div>
+
+                <div class="metric-row">
+                    <label>How will we measure this?</label>
+                    <textarea placeholder="Describe data sources, calculation method, and measurement frequency..."></textarea>
+                </div>
+
+                <div class="metric-row">
+                    <label>Target/Baseline:</label>
+                    <input type="text" placeholder="e.g., Improve from 65% to 85% resolution rate within 6 months">
+                </div>
+            </div>
+
+            <div class="metric-builder">
+                <h3 style="margin-bottom: 20px; color: #86BC25;">Metric #2</h3>
+
+                <div class="metric-row">
+                    <label>Role/Function:</label>
+                    <input type="text">
+                </div>
+
+                <div class="metric-row">
+                    <label>Current Output Metric:</label>
+                    <input type="text">
+                </div>
+
+                <div class="metric-row">
+                    <label>What value does this work create?</label>
+                    <textarea></textarea>
+                </div>
+
+                <div class="metric-row">
+                    <label>Proposed Outcome Metric:</label>
+                    <input type="text">
+                </div>
+
+                <div class="metric-row">
+                    <label>Value Driver:</label>
+                    <select>
+                        <option value="">Select primary value driver...</option>
+                        <option value="revenue">Revenue Growth</option>
+                        <option value="margin">Operating Margin</option>
+                        <option value="asset">Asset Efficiency</option>
+                        <option value="expenditure">Expenditure Optimization</option>
+                    </select>
+                </div>
+
+                <div class="metric-row">
+                    <label>How will we measure this?</label>
+                    <textarea></textarea>
+                </div>
+
+                <div class="metric-row">
+                    <label>Target/Baseline:</label>
+                    <input type="text">
+                </div>
+            </div>
+
+            <div class="metric-builder">
+                <h3 style="margin-bottom: 20px; color: #86BC25;">Metric #3</h3>
+
+                <div class="metric-row">
+                    <label>Role/Function:</label>
+                    <input type="text">
+                </div>
+
+                <div class="metric-row">
+                    <label>Current Output Metric:</label>
+                    <input type="text">
+                </div>
+
+                <div class="metric-row">
+                    <label>What value does this work create?</label>
+                    <textarea></textarea>
+                </div>
+
+                <div class="metric-row">
+                    <label>Proposed Outcome Metric:</label>
+                    <input type="text">
+                </div>
+
+                <div class="metric-row">
+                    <label>Value Driver:</label>
+                    <select>
+                        <option value="">Select primary value driver...</option>
+                        <option value="revenue">Revenue Growth</option>
+                        <option value="margin">Operating Margin</option>
+                        <option value="asset">Asset Efficiency</option>
+                        <option value="expenditure">Expenditure Optimization</option>
+                    </select>
+                </div>
+
+                <div class="metric-row">
+                    <label>How will we measure this?</label>
+                    <textarea></textarea>
+                </div>
+
+                <div class="metric-row">
+                    <label>Target/Baseline:</label>
+                    <input type="text">
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips Box -->
+        <div class="tips-box">
+            <h3>💡 Best Practices for Outcome Metrics</h3>
+            <ul>
+                <li><strong>Focus on business impact:</strong> Good outcome metrics tie directly to revenue, cost, quality, or speed improvements</li>
+                <li><strong>Include quality signals:</strong> Don't just measure speed—measure effectiveness (e.g., not just "faster responses" but "higher resolution rates")</li>
+                <li><strong>Measure learning rate:</strong> How quickly does performance improve over time? This captures the adaptive nature of AI systems</li>
+                <li><strong>Balance leading & lagging:</strong> Combine real-time signals (adoption rate, usage) with longer-term outcomes (business impact)</li>
+                <li><strong>Make it actionable:</strong> Teams should be able to influence the metric through their actions and decisions</li>
+                <li><strong>Avoid vanity metrics:</strong> "Processed 10,000 records" means nothing if it didn't create value</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 40px; text-align: center; padding-top: 20px; border-top: 2px solid #e0e0e0; color: #53565A; font-size: 12px;">
+            <p>© 2025 Deloitte Development LLC | Humans x Machines | Work Engineering</p>
+            <p style="margin-top: 5px;">For support: humansxmachines@deloitte.com</p>
+        </div>
+    </div>
+</body>
+</html>

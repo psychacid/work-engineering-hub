@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Engineering Canvas - Printable Template</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 1cm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: white;
+        }
+
+        .canvas {
+            border: 4px solid #86BC25;
+            padding: 20px;
+            background: white;
+        }
+
+        .header {
+            background: #86BC25;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: space-around;
+            font-size: 14px;
+        }
+
+        .header-info div {
+            border-bottom: 2px solid white;
+            padding: 5px 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .section {
+            border: 2px dashed #53565A;
+            padding: 15px;
+            background: #F2F2F2;
+            min-height: 250px;
+        }
+
+        .section h3 {
+            color: #86BC25;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #86BC25;
+            padding-bottom: 5px;
+        }
+
+        .section .field {
+            margin-bottom: 10px;
+        }
+
+        .section .field label {
+            font-weight: bold;
+            font-size: 11px;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .section .field .input-lines {
+            border-bottom: 1px solid #53565A;
+            min-height: 20px;
+            margin-bottom: 8px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+            min-height: 180px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .checkbox {
+            width: 15px;
+            height: 15px;
+            border: 2px solid #53565A;
+            display: inline-block;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 11px;
+            color: #53565A;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+            
+            .no-print {
+                display: none;
+            }
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #86BC25;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .print-button:hover {
+            background: #00A758;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button no-print" onclick="window.print()">🖨️ Print Canvas</button>
+
+    <div class="canvas">
+        <div class="header">
+            <h1>WORK ENGINEERING CANVAS</h1>
+            <div class="header-info">
+                <div>Process/Role: _______________________________</div>
+                <div>Date: _______________</div>
+                <div>Facilitator: _______________</div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Current State -->
+            <div class="section">
+                <h3>📋 Current State</h3>
+                <div class="field">
+                    <label>Tasks:</label>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                </div>
+                <div class="field">
+                    <label>Workflow:</label>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                </div>
+                <div class="field">
+                    <label>Pain Points:</label>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                </div>
+            </div>
+
+            <!-- Future State -->
+            <div class="section">
+                <h3>🚀 Future State</h3>
+                <div class="field">
+                    <label>Redesigned Tasks:</label>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                </div>
+                <div class="field">
+                    <label>New Workflow:</label>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                </div>
+                <div class="field">
+                    <label>Task Allocation:</label>
+                    <div style="font-size: 10px; line-height: 1.8;">
+                        ⚙️ Automated: ___________________________<br>
+                        🤝 Human+AI: ___________________________<br>
+                        👤 Human-only: __________________________
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collaboration Model -->
+            <div class="section">
+                <h3>🤝 Collaboration Model</h3>
+                <div class="field">
+                    <label>Interaction Mode:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <span class="checkbox"></span>
+                            <span style="font-size: 11px;">Conversational</span>
+                        </div>
+                        <div class="checkbox-item">
+                            <span class="checkbox"></span>
+                            <span style="font-size: 11px;">Copilot</span>
+                        </div>
+                    </div>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <span class="checkbox"></span>
+                            <span style="font-size: 11px;">Agent-based</span>
+                        </div>
+                        <div class="checkbox-item">
+                            <span class="checkbox"></span>
+                            <span style="font-size: 11px;">Embedded</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="field" style="margin-top: 15px;">
+                    <label>Decision Rights:</label>
+                    <div style="font-size: 10px; line-height: 1.8;">
+                        Human decides: _________________________<br>
+                        _________________________________________<br>
+                        AI decides: _____________________________<br>
+                        _________________________________________<br>
+                        AI recommends: __________________________<br>
+                        _________________________________________
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Metrics -->
+            <div class="section">
+                <h3>📊 Success Metrics</h3>
+                <div class="field">
+                    <label>Outcome Metrics:</label>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                </div>
+                <div class="field">
+                    <label>Leading Indicators:</label>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                </div>
+                <div class="field">
+                    <label>Targets:</label>
+                    <div style="font-size: 10px; line-height: 1.8;">
+                        Baseline: _______________________________<br>
+                        Target: _________________________________<br>
+                        Timeframe: ______________________________
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enablement Requirements -->
+        <div class="section full-width">
+            <h3>⚙️ Enablement Requirements</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 10px;">
+                <div>
+                    <label style="font-weight: bold; font-size: 11px;">Technology:</label>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                </div>
+                <div>
+                    <label style="font-weight: bold; font-size: 11px;">Skills/Training:</label>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                </div>
+                <div>
+                    <label style="font-weight: bold; font-size: 11px;">Org/Process Changes:</label>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                    <div class="input-lines"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Risks & Mitigations -->
+        <div class="section full-width">
+            <h3>⚠️ Risks & Mitigations</h3>
+            <div style="margin-top: 10px;">
+                <div style="font-size: 11px; line-height: 1.8;">
+                    <strong>Risk 1:</strong> _____________________________________________________________________________________<br>
+                    <strong>Mitigation:</strong> ________________________________________________________________________________<br>
+                    <br>
+                    <strong>Risk 2:</strong> _____________________________________________________________________________________<br>
+                    <strong>Mitigation:</strong> ________________________________________________________________________________<br>
+                    <br>
+                    <strong>Risk 3:</strong> _____________________________________________________________________________________<br>
+                    <strong>Mitigation:</strong> ________________________________________________________________________________
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 Deloitte Development LLC | Humans x Machines | Work Engineering Canvas v1.0</p>
+            <p style="margin-top: 5px;">For support: humansxmachines@deloitte.com</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Allocation Decision Framework</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1.5cm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 4px solid #86BC25;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #000;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            color: #53565A;
+            font-size: 14px;
+        }
+
+        .intro {
+            background: #E8F5E9;
+            border-left: 4px solid #00A758;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .intro h2 {
+            color: #00A758;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: #53565A;
+            font-size: 14px;
+        }
+
+        .decision-tree {
+            margin: 30px 0;
+        }
+
+        .decision-node {
+            background: white;
+            border: 3px solid #86BC25;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .decision-node h3 {
+            color: #86BC25;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .question {
+            background: #F2F2F2;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px;
+            background: #f9f9f9;
+            border-left: 4px solid #ccc;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            background: #e8f5e9;
+            border-left-color: #86BC25;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            margin-top: 4px;
+        }
+
+        .option label {
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .allocation-categories {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .category-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            background: white;
+        }
+
+        .category-card.automated {
+            border-color: #FF6B6B;
+            background: #FFF5F5;
+        }
+
+        .category-card.human-led {
+            border-color: #4ECDC4;
+            background: #F0FFFE;
+        }
+
+        .category-card.ai-led {
+            border-color: #95E1D3;
+            background: #F5FFFE;
+        }
+
+        .category-card.human-only {
+            border-color: #F38181;
+            background: #FFF8F8;
+        }
+
+        .category-card h4 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-card .icon {
+            font-size: 24px;
+        }
+
+        .category-card .description {
+            color: #53565A;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .category-card .examples {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .category-card .examples strong {
+            display: block;
+            margin-top: 10px;
+            color: #000;
+        }
+
+        .worksheet {
+            margin-top: 40px;
+            page-break-before: always;
+        }
+
+        .worksheet h2 {
+            color: #000;
+            border-bottom: 3px solid #86BC25;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table th {
+            background: #86BC25;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            font-size: 12px;
+        }
+
+        table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .criteria-list {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px 15px 15px 35px;
+            margin: 15px 0;
+        }
+
+        .criteria-list li {
+            margin-bottom: 8px;
+            color: #53565A;
+            font-size: 13px;
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #86BC25;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            background: #00A758;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+
+            .print-button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">🖨️ Print Framework</button>
+
+    <div class="container">
+        <div class="header">
+            <h1>Task Allocation Decision Framework</h1>
+            <p class="subtitle">A structured approach to determining what work should be human, automated, or augmented</p>
+        </div>
+
+        <div class="intro">
+            <h2>Purpose</h2>
+            <p>This framework helps you systematically analyze each task in a role or process and determine the optimal allocation between humans and AI. Use this for each discrete task identified in your work engineering discovery.</p>
+        </div>
+
+        <!-- Decision Tree -->
+        <div class="decision-tree">
+            <div class="decision-node">
+                <h3>Step 1: Assess Automation Potential</h3>
+                <div class="question">Can this task be performed by AI with minimal or no human input?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1-yes" value="yes">
+                        <label for="q1-yes">
+                            <strong>YES</strong> - Task is rule-based, repetitive, has clear inputs/outputs, and AI can achieve acceptable quality
+                            <div style="margin-top: 5px; font-size: 12px; color: #666;">→ Consider <strong>Fully Automated</strong></div>
+                        </label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1-no" value="no">
+                        <label for="q1-no">
+                            <strong>NO</strong> - Task requires judgment, creativity, empathy, or handles exceptions
+                            <div style="margin-top: 5px; font-size: 12px; color: #666;">→ Continue to Step 2</div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="decision-node">
+                <h3>Step 2: Evaluate Augmentation Value</h3>
+                <div class="question">Can AI meaningfully enhance human performance on this task?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2-yes" value="yes">
+                        <label for="q2-yes">
+                            <strong>YES</strong> - AI can provide recommendations, surface insights, speed up analysis, or reduce cognitive load
+                            <div style="margin-top: 5px; font-size: 12px; color: #666;">→ Continue to Step 3</div>
+                        </label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2-no" value="no">
+                        <label for="q2-no">
+                            <strong>NO</strong> - Human expertise, intuition, or relationships are the primary value driver
+                            <div style="margin-top: 5px; font-size: 12px; color: #666;">→ Consider <strong>Exclusively Human</strong></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="decision-node">
+                <h3>Step 3: Determine Decision Authority</h3>
+                <div class="question">Who should make the final decision or take the action?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3-human" value="human">
+                        <label for="q3-human">
+                            <strong>HUMAN decides/acts</strong> - Task involves complex judgment, ethics, strategy, or significant consequences
+                            <div style="margin-top: 5px; font-size: 12px; color: #666;">→ <strong>Human-Led, AI-Augmented</strong></div>
+                        </label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3-ai" value="ai">
+                        <label for="q3-ai">
+                            <strong>AI decides/acts</strong> - Task is routine, AI predictions are reliable, human can oversee at scale
+                            <div style="margin-top: 5px; font-size: 12px; color: #666;">→ <strong>AI-Led, Human-Supervised</strong></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Allocation Categories -->
+        <h2 style="margin-top: 40px; margin-bottom: 20px;">Allocation Categories Explained</h2>
+
+        <div class="allocation-categories">
+            <div class="category-card automated">
+                <h4><span class="icon">⚙️</span> Fully Automated</h4>
+                <div class="description">Machine performs the task independently with no human involvement in execution</div>
+                <div class="examples">
+                    <strong>Use when:</strong>
+                    <ul class="criteria-list">
+                        <li>Task is highly repetitive and rule-based</li>
+                        <li>Clear inputs lead to predictable outputs</li>
+                        <li>Quality/accuracy requirements can be met by AI</li>
+                        <li>Error consequences are low or manageable</li>
+                    </ul>
+                    <strong>Examples:</strong> Data entry, routine email responses, invoice matching, basic classification
+                </div>
+            </div>
+
+            <div class="category-card human-led">
+                <h4><span class="icon">🤝</span> Human-Led, AI-Augmented</h4>
+                <div class="description">Human makes decisions and takes action, AI provides support and recommendations</div>
+                <div class="examples">
+                    <strong>Use when:</strong>
+                    <ul class="criteria-list">
+                        <li>Requires expert judgment or contextual understanding</li>
+                        <li>High stakes or complex tradeoffs involved</li>
+                        <li>AI can speed up analysis but not replace it</li>
+                        <li>Human expertise is the differentiator</li>
+                    </ul>
+                    <strong>Examples:</strong> Strategic planning, complex diagnosis, creative work, relationship management
+                </div>
+            </div>
+
+            <div class="category-card ai-led">
+                <h4><span class="icon">🤖</span> AI-Led, Human-Supervised</h4>
+                <div class="description">AI makes decisions and takes action, human oversees and handles exceptions</div>
+                <div class="examples">
+                    <strong>Use when:</strong>
+                    <ul class="criteria-list">
+                        <li>Task is routine but requires some judgment</li>
+                        <li>AI accuracy is high but not perfect</li>
+                        <li>Human can effectively monitor at scale</li>
+                        <li>Clear escalation criteria can be defined</li>
+                    </ul>
+                    <strong>Examples:</strong> Intelligent routing, fraud detection, predictive maintenance alerts, personalization
+                </div>
+            </div>
+
+            <div class="category-card human-only">
+                <h4><span class="icon">👤</span> Exclusively Human</h4>
+                <div class="description">Human performs the task with minimal or no AI involvement</div>
+                <div class="examples">
+                    <strong>Use when:</strong>
+                    <ul class="criteria-list">
+                        <li>Requires deep empathy or emotional intelligence</li>
+                        <li>Trust and relationship are the primary value</li>
+                        <li>Highly creative or novel situations</li>
+                        <li>Ethical judgment is paramount</li>
+                    </ul>
+                    <strong>Examples:</strong> Leadership, crisis management, sensitive counseling, ethical decision-making
+                </div>
+            </div>
+        </div>
+
+        <!-- Worksheet -->
+        <div class="worksheet">
+            <h2>Task Allocation Worksheet</h2>
+            <p style="margin-bottom: 20px; color: #53565A;">Use this table to document your task allocation decisions for each task in the role/process being redesigned.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">Task Name</th>
+                        <th style="width: 15%;">Current State<br><span style="font-weight: normal; font-size: 11px;">(Human/Mixed/Tech)</span></th>
+                        <th style="width: 20%;">Allocation Decision</th>
+                        <th style="width: 20%;">AI Capability Needed</th>
+                        <th style="width: 20%;">Rationale</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="margin-top: 30px; padding: 20px; background: #E8F5E9; border-left: 4px solid #00A758;">
+                <h3 style="color: #00A758; margin-bottom: 10px;">Key Considerations</h3>
+                <ul style="margin-left: 20px; color: #53565A;">
+                    <li style="margin-bottom: 8px;"><strong>Human necessity:</strong> Even if AI can do something, should humans remain involved for oversight, ethics, or skill preservation?</li>
+                    <li style="margin-bottom: 8px;"><strong>Trust & adoption:</strong> Will users trust AI for this task? What would build that trust?</li>
+                    <li style="margin-bottom: 8px;"><strong>Scalability:</strong> Can this allocation work at enterprise scale?</li>
+                    <li style="margin-bottom: 8px;"><strong>Evolution:</strong> How might this allocation change as AI capabilities improve?</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; text-align: center; padding-top: 20px; border-top: 2px solid #e0e0e0; color: #53565A; font-size: 12px;">
+            <p>© 2025 Deloitte Development LLC | Humans x Machines | Work Engineering</p>
+            <p style="margin-top: 5px;">For support: humansxmachines@deloitte.com</p>
+        </div>
+    </div>
+</body>
+</html>
